@@ -1,0 +1,14 @@
+interface:
+  display_name: Muse Video 2 Prompt Writer
+  short_description: Turn rough ideas into prompts and suggest missing details
+  default_prompt: Use $muse-video-2-prompter to turn my notes into a Muse Video 2
+    prompt and recommend choices for anything important I left out.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
