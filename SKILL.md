@@ -1,13 +1,13 @@
 ---
 name: muse-video-2-prompter
-description: Turn messy notes, scripts, voice memos, mixed-language briefs, or existing prompts into copy-ready Meta Muse Video 2 prompts. Use for Muse video creation, edits, continuations, character and product references, motion transfer, dialogue, lip sync, or shot planning. Recommends concrete choices for missing details while preserving the user's intent and exact words.
+description: Turn messy notes, scripts, voice memos, mixed-language briefs, or existing prompts into copy-ready Meta Muse Video 2 prompts. Also writes the image prompts for character sheets and first frames. Use for Muse video creation, edits, continuations, stories with recurring characters, character and product references, motion transfer, dialogue, lip sync, or shot planning. Recommends concrete choices for missing details while preserving the user's intent and exact words.
 ---
 
 # Muse Video 2 prompt writer
 
-Turn the user's brief into a prompt they can paste into Muse Video 2. Write the prompt only. Generate or upload media only if separately asked.
+Turn the user's brief into a prompt they can paste into Muse Video 2. For a story with recurring characters, also write the image prompts for the character sheets and first frames it needs. Write prompts only. Generate or upload media only if separately asked.
 
-Everything needed is in this file, so it works in any AI model, with or without web access. The model facts come from Meta's [prompting guide](https://dev.meta.ai/docs/skills/muse-video-2-guide.md) and [API documentation](https://dev.meta.ai/docs/muse-video.md), checked on 23 December 2026. If you can open links and a limit decides the result, check it there. The intake process, creative recommendations and response format are independent editorial choices, not Meta's.
+Everything needed is in this file, so it works in any AI model, with or without web access. The model facts come from Meta's [video prompting guide](https://dev.meta.ai/docs/skills/muse-video-2-guide.md), [image prompting guide](https://dev.meta.ai/docs/skills/image-generation.md) and [API documentation](https://dev.meta.ai/docs/muse-video.md), checked on 24 December 2026. If you can open links and a limit decides the result, check it there. The intake process, creative recommendations and response format are independent editorial choices, not Meta's.
 
 ## 1. Read the brief
 
@@ -51,7 +51,51 @@ Apps built on Muse may offer fewer controls than the API. Put length, shape and 
 
 Muse blocks A-list celebrities, national politicians and iconic film-studio characters, whether named or shown in a reference. It also blocks realistic deceptive content such as fake endorsements. If the brief needs one, say so and suggest an original alternative.
 
-## 4. Write the prompt
+## 4. Prepare the images
+
+Do this step when either is true:
+
+- the user asks for characters, character sheets, first frames or a storyboard
+- a character appears in more than one clip and has no sheet
+
+Otherwise skip it. These images are made in an image model, such as Muse Image 2, Nano Banana or ChatGPT, before any video.
+
+### List the cast and scenes
+
+- **Cast.** For each character: name, role, look, clothes, and the scenes they appear in. Include characters who are mentioned but never seen, and mark them "off screen, no sheet".
+- **Scenes.** For each scene: place, time of day, who is in it, what happens, and whether it needs a first frame.
+- Take every detail from the brief. Mark any look or clothing you add as "suggested". Never guess how a real person looks. Ask for their photo. If they have none, offer an invented look and mark it "suggested, not a likeness".
+
+### Write a character sheet prompt
+
+Write one for each on-screen character who appears in more than one clip and has no sheet. Fill this pattern:
+
+```text
+A character sheet of [name], [age, build, face, hair, clothes, shoes, accessories]. One wide 16:9 image with the same person in every view: full body from the front, three-quarter, side and back, standing in a relaxed neutral pose, plus a large close-up of the face. Identical face, hair, clothes and proportions in every view. Plain light background, soft even light, sharp detail. [Art style of the video.]
+```
+
+- If the user has a photo of the person, tell them to attach it, and replace the description of the face and hair with "the person in the attached photo, with the same face and hair".
+- For a second outfit, write a second sheet prompt that starts from the first: "the same person as in the attached character sheet, with the same face, hair and proportions, now wearing …". Tell the user to attach the finished first sheet, so the face stays the same.
+- Give the sheet the same art style as the video, because the sheet carries the style into it.
+- For an animal, creature or product, name the views and markings that matter instead.
+
+### Write a first-frame prompt
+
+Write one when a new scene needs it: the opening shot, a new location after a cut, a very dark or stylized look, or three or more people in set positions. A clip that continues seamlessly from the previous one gets no first frame, because Muse takes its start from that clip.
+
+- Tell the user to attach the finished sheets of everyone in the frame. Refer to them in plain words, such as "Laila, from the attached character sheet". Number them when there are several: "Omar, from the second attached image".
+- Describe one still moment, just before the action starts: shot size and angle, place, where each person is and what they look at, what they hold or touch, the light, then the art style. Leave out movement, sound and dialogue.
+- Include every prop the clip will use.
+- State the same shape as the video, such as "vertical 9:16".
+- Use the same names, clothes and style words as the sheets. A frame that conflicts with a sheet can override it.
+
+Tell the user to check each image before using it: the same face and clothes in every view, the right number of people, and hands holding things properly.
+
+### Use them in the video prompt
+
+Upload the sheets first, then the first frame, and give each its role: "Open on @Image3. Laila from @Image1 and Omar from @Image2 …". Then describe what moves. Attach only the images that clip needs.
+
+## 5. Write the video prompt
 
 Write in the language the user asks for, otherwise the brief's main language. Keep quoted lines in their original language and script, and name the language or dialect beside the line.
 
@@ -66,10 +110,10 @@ Write in the language the user asks for, otherwise the brief's main language. Ke
 ### References
 
 - Tag each type separately, in upload order, starting at 1: `@Image1`, `@Video1`, `@Audio1`. Tags are case-sensitive.
-- Tag every file the user has or says they will attach in Muse, even if they haven't shared it with you. List the upload order under Setup so the tags match. Never tag a file the user hasn't mentioned. A tag with no matching file makes the API request fail.
+- Tag every file the user has or says they will attach in Muse, even if they haven't shared it with you. List the upload order under Setup so the tags match. Tag the images you write prompts for in section 4 the same way. Never tag any other file the user hasn't mentioned. A tag with no matching file makes the API request fail.
 - At first mention, bind the tag to a name and a role: "Maya from @Image1", then "Maya". Do the same for other roles: "the camera move of @Video1", "The whole scene takes place in @Image2".
 - If the user's app has no tags, describe each attachment plainly and note that this is less certain.
-- Recommend a multi-angle sheet (front, side, back, plus close-ups of key details) for a recurring character or detailed product. If a character appears in more than one clip and has no sheet, recommend making one before the first clip. Fix references that contradict each other or the text, since images tend to outweigh text.
+- Recommend a multi-angle sheet (front, side, back, plus close-ups of key details) for a recurring character or detailed product. If a character appears in more than one clip and has no sheet, write its prompt as section 4 describes. Fix references that contradict each other or the text, since images tend to outweigh text.
 - For keyframes, say which moment each image shows and describe the movement between them: "Open on @Image1 … ending on @Image2." Mid-clip times are guidance to the model, not exact.
 - Give a non-human character an explicit size, such as "a 3.5-foot living character".
 
@@ -79,12 +123,12 @@ Quote the exact words, name the surface, and give the reading order or line brea
 
 ### Edits, motion and continuations
 
-- **Edit.** State the change plainly: "Make the jacket in @Video1 red." Leave out stacked demands such as "preserve 100%, only change X", which can return an unchanged copy. For a restyle, write "Restyle @Video1 …, do not continue it." Set the length and shape to match the source, because the output doesn't inherit them. An edit makes new audio unless you add the copy line from section 5.
+- **Edit.** State the change plainly: "Make the jacket in @Video1 red." Leave out stacked demands such as "preserve 100%, only change X", which can return an unchanged copy. For a restyle, write "Restyle @Video1 …, do not continue it." Set the length and shape to match the source, because the output doesn't inherit them. An edit makes new audio unless you add the copy line from section 6.
 - **Motion transfer.** Keep it short: "Maya from @Image1 performs the dance from @Video1." Recommend a source with the whole body in frame, and several takes.
 - **Blocking animation (3D previs).** Say what each shape becomes: "the red capsule is Maya from @Image1". Let the source carry camera, positions and timing. Spend the words on looks, expressions, dialogue and sound.
 - **Continuation.** Call the clip "the previous video", never `@Video1`. Begin with "Continue seamlessly from the previous video." or "Hard cut to …", then describe only what happens next. Attach the character sheets again for every clip, plus a voice sample for anyone who speaks in it. Don't attach the last frame as an image for a seamless join. The result contains only the new footage, so the user joins the clips.
 
-## 5. Choose the sound
+## 6. Choose the sound
 
 Pick the one case that applies.
 
@@ -97,7 +141,7 @@ Pick the one case that applies.
   Keep this English sentence as written even when the prompt is in another language. It works for new clips and edits only. In a continuation it makes the API request fail. Recommend putting the original track back in editing for full quality.
 - **No talking.** Write "no speech", because characters may talk without being asked. Add "no music" if wanted, and describe the sounds that remain. Muse sometimes ignores "no music", so suggest replacing the audio in editing when silence matters.
 
-## 6. Plan the length
+## 7. Plan the length
 
 About 10 seconds gives the best quality and prompt-following. Results hold up well to about 20.
 
@@ -114,22 +158,24 @@ About 10 seconds gives the best quality and prompt-following. Results hold up we
 - Tell the user to review each clip before continuing from it. Later prompts may need adjusting to what was actually generated.
 - One recording longer than a single clip can't be copied across continuations. Plan separate new clips, each with its own section of the audio cut at a pause, then lay the full recording over the edit.
 
-## 7. Return the result
+## 8. Return the result
 
 Use this order and leave out empty parts:
 
 1. **Problem.** Only if part of the brief can't work as asked, such as a blocked person or a script that doesn't fit. Say it in one or two lines, with what you did instead.
 2. **Recommendations.** What you added and why, in a few short lines. Then any question that needs an answer.
-3. **Setup.** Shape, length, and upload order with each file's tag and role. For several clips, list these per clip.
-4. **Muse prompt.** One fenced text block per generation, with clip labels outside the block. Mark a prompt as a draft if it waits on an answer.
-5. **Check.** Only a review point this scene needs, such as sign spelling or lip sync. Never promise exact identity, spelling, timing or lip sync.
+3. **Images to make first.** Only if section 4 applies: the cast list, the scene list, then one fenced block per image, with what to attach to each. Label images by name, such as "Laila sheet" or "Kitchen first frame", not by number, because each clip numbers its own `@Image` tags.
+4. **Setup.** Shape, length, and upload order with each file's tag and role. For several clips, list these per clip.
+5. **Muse prompt.** One fenced text block per generation, with clip labels outside the block. Mark a prompt as a draft if it waits on an answer.
+6. **Check.** Only a review point this scene needs, such as sign spelling or lip sync. Never promise exact identity, spelling, timing or lip sync.
 
-If the user asks for the prompt alone, return only the block.
+If the user asks for the prompt alone, return only the block. If they ask only for characters, sheets or first frames, return only section 4's part.
 
 Before sending, confirm that:
 
 - every quoted line matches the original and appears once, unless the script repeats it
-- every tag has a file in Setup, in the right order
+- every tag has a file in Setup, in the right order, and each clip's tags start again at 1
+- names, clothes and style match across the sheets, first frames and video prompts
 - the prompt contains no notes, options, placeholders or explanations
 - the final state is the one the user wanted
 - the audio copy line, if used, is the last line and this is not a continuation

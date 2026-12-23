@@ -11,6 +11,7 @@ Install it in the AI you **chat** with, such as Claude, Gemini or ChatGPT. That 
 - Keeps your dialogue, names, numbers and on-screen text exactly as you wrote them
 - Suggests one choice for each important detail you left out, and tells you why
 - Handles new scenes, edits, continuations, character and product references, voice samples and lip sync
+- Lists your characters and scenes, and writes the image prompts for character sheets and first frames when a story needs them
 - Splits long videos into clips and lists which files to upload for each one
 - Warns you when something won't work, such as a script that is too long for the clip
 
@@ -79,10 +80,16 @@ Describe your video in any order and any language. Mention the files you have, s
 
 > Write a Muse prompt: a 15-second vertical video of me explaining my pottery class. I have my photo and my voice recording. Use the recording as it is.
 
+For a story with several characters, you can also ask for the images first:
+
+> List the characters and scenes in this story, then write the character sheet and first-frame prompts.
+
+Make those images in Muse Image 2, Nano Banana, ChatGPT or another image tool, then upload them to Muse with the video prompts.
+
 ## Good to know
 
-- The model limits come from Meta's [prompting guide](https://dev.meta.ai/docs/skills/muse-video-2-guide.md) and [API documentation](https://dev.meta.ai/docs/muse-video.md), checked on 23 December 2026. They may change.
-- It writes prompts only. It doesn't generate video, and Muse results vary from one take to the next.
+- The model limits come from Meta's [video guide](https://dev.meta.ai/docs/skills/muse-video-2-guide.md), [image guide](https://dev.meta.ai/docs/skills/image-generation.md) and [API documentation](https://dev.meta.ai/docs/muse-video.md), checked on 24 December 2026. They may change.
+- It writes prompts only. It doesn't generate images or video, and Muse results vary from one take to the next.
 - This is an independent project. It isn't made or endorsed by Meta.
 
 ## License
