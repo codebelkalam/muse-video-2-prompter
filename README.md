@@ -34,8 +34,6 @@ In a café, a steady medium shot frames a seated woman with her bag beside her a
 2. Attach the file to a new chat. You can also copy its text and paste it.
 3. Write: "Follow this file to write my Muse prompt", then add your idea.
 
-This is the way to use it in ChatGPT on a personal plan.
-
 ### Claude
 
 1. Download [muse-video-2-prompter.zip](https://github.com/codebelkalam/muse-video-2-prompter/releases/latest/download/muse-video-2-prompter.zip). Don't unzip it.
@@ -46,6 +44,20 @@ This is the way to use it in ChatGPT on a personal plan.
 
 1. Download [SKILL.md](SKILL.md).
 2. In the Gemini web app, open the **Skills** page and upload the file.
+
+### ChatGPT Free, Go, Plus and Pro
+
+Set it up once in a project, and every chat in that project will use it:
+
+1. Download [SKILL.md](SKILL.md).
+2. In ChatGPT, create a project and add the file to it.
+3. Open the project's instructions and paste this:
+
+```text
+Before you answer, read SKILL.md in this project's files from start to finish and follow it. Use it to turn my notes into Muse Video 2 prompts.
+```
+
+Add the skill as a file. Its text is too long for the instructions box, which is reported to stop at 8,000 characters.
 
 ### ChatGPT Business, Enterprise, Healthcare and Edu
 

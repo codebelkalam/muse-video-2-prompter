@@ -24,8 +24,6 @@
 2. ارفع الملف في شات جديد، أو انسخ الكلام اللي جواه والصقه.
 3. اكتب: «امشي على الملف ده واكتبلي برومبت»، وبعدها فكرتك.
 
-دي الطريقة المناسبة لو معاك اشتراك شخصي في <span dir="ltr">ChatGPT</span>.
-
 ### في <span dir="ltr">Claude</span>
 
 1. حمّل ملف [muse-video-2-prompter.zip](https://github.com/codebelkalam/muse-video-2-prompter/releases/latest/download/muse-video-2-prompter.zip) وماتفكّش الضغط.
@@ -36,6 +34,24 @@
 
 1. حمّل ملف [SKILL.md](SKILL.md).
 2. افتح صفحة <span dir="ltr">**Skills**</span> من موقع <span dir="ltr">Gemini</span> وارفع الملف.
+
+### في <span dir="ltr">ChatGPT</span> المجاني أو الاشتراك الشخصي
+
+ظبّطها مرة واحدة في «مشروع»، وكل شات جوه المشروع هيمشي عليها:
+
+1. حمّل ملف [SKILL.md](SKILL.md).
+2. اعمل مشروع جديد (<span dir="ltr">Project</span>) وضيف الملف فيه.
+3. افتح تعليمات المشروع (<span dir="ltr">Instructions</span>) والصق الكلام ده:
+
+</div>
+
+```text
+Before you answer, read SKILL.md in this project's files from start to finish and follow it. Use it to turn my notes into Muse Video 2 prompts.
+```
+
+<div dir="rtl">
+
+ضيف السكيل كملف. الكلام اللي جواها أطول من خانة التعليمات، اللي بيتقال إن آخرها ٨٠٠٠ حرف.
 
 ### في <span dir="ltr">ChatGPT</span> للشركات والتعليم
 
