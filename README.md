@@ -10,6 +10,8 @@ Install it in the AI you **chat** with, such as Claude, Gemini or ChatGPT. That 
 
 - Keeps your dialogue, names, numbers and on-screen text exactly as you wrote them
 - Suggests one choice for each important detail you left out, and tells you why
+- Asks about what only you know, such as where your characters are, and still writes a full draft with its suggested answers
+- Picks the framing, camera movement and lens look that suit each moment
 - Handles new scenes, edits, continuations, character and product references, voice samples and lip sync
 - Lists your characters and scenes, and writes the image prompts for character sheets and first frames when a story needs them
 - Splits long videos into clips and lists which files to upload for each one

@@ -28,12 +28,21 @@ For each gap that affects the result, choose **one** option, use it in the draft
 | Action | One observable action with a clear finish. |
 | Setting and light | The location already implied. Otherwise a simple setting that supports the action, with one plausible light source. |
 | Style or emotion | Match the references. Turn a vague mood into behavior, such as a hand pausing over a door handle to show hesitation. |
-| Framing and camera | Presenter: steady eye-level medium shot. Small mechanism: close on the contact point. Moving subject: follow it. |
+| Framing and camera | Presenter: steady eye-level medium shot. Small mechanism: close on the contact point. Moving subject: follow it. For a story or an ad, choose from "Camera and lens" in section 5. |
 | Length and ending | About 10 seconds for one simple action, with a brief hold on the result. Supplied audio sets its own length. |
 | Shape | 9:16 for a phone reel, 16:9 for a landscape scene. For an edit or continuation, match the source. |
 | Sound | Demonstration: the sound of the action and quiet ambience. Speaking scene: clear speech over low ambience. |
 
-Ask a question only when the answer would materially change the video: the whole idea is missing, two endings conflict, the speaker is unknown, required copy is missing, or it is unclear whether a recording is a voice sample or the final soundtrack. Give your recommended answer with each question, and draft everything that doesn't depend on it.
+### Ask what only the user knows
+
+Some gaps belong to the user's story, and a wrong guess means redoing every image and clip. Ask when the brief leaves any of these open:
+
+- **Where people are.** A story or conversation with no place given. For a phone or video call, ask where each person is.
+- **Seen or only heard.** Someone speaks, but the brief doesn't say whether we see them.
+- **Photos.** Named characters recur and the user hasn't said whether they have photos or want invented looks.
+- **The basics.** The whole idea is missing, two endings conflict, the speaker is unknown, required copy is missing, or it is unclear whether a recording is a voice sample or the final soundtrack.
+
+Ask only what the brief leaves open, five questions at most, each with your recommended answer. Then write the full draft using those answers, so the user can reply "go with your picks" or correct one. Everything else is a recommendation, not a question.
 
 Never invent a transcript, file contents, measured timings, product claims or a person's identity. Propose dialogue only if invited, and label it as proposed.
 
@@ -107,6 +116,27 @@ Write in the language the user asks for, otherwise the brief's main language. Ke
 - Name every prop a character holds. After a cut, restate what has changed.
 - For an unbroken shot, write "one continuous shot, no cuts", especially at about 20 seconds or more.
 
+### Camera and lens
+
+Decide what the viewer should notice or feel, then write the camera as something visible on screen. These pairings are common film practice, not Meta's rules.
+
+| Purpose | Camera to write |
+| --- | --- |
+| A realization or growing emotion | A slow push in toward the face. |
+| A reveal, or someone left alone | A slow pull back that shows the rest of the place. |
+| Someone walking | The camera moves beside or behind them at their pace. |
+| A product seen from several sides | A slow arc around it. |
+| A new place | A wide opening view, then a slow move toward the subject. |
+| Tension or a documentary feel | Gentle handheld movement. |
+| Lip sync to a recording, readable text or fine handwork | A steady shot, close enough to see it. |
+| A conversation | Steady shots for most lines, and a slow push in on the line that matters most. |
+
+- Use one main move per clip and say what it ends on: "The camera slowly pushes in until her face fills the frame."
+- Match the speed of the action. Meta warns that a static camera on fast action rarely works, and that fast moves and big motion cost fine detail.
+- In a story, give each clip the shot size and move its moment needs, so the clips don't all look alike.
+- Describe a lens by its visible effect: "a wide view with everything in focus" or "a close portrait with a softly blurred background". Meta's video guide says nothing about focal lengths, so write a number such as 35mm only when the user gives one, with its visible effect beside it.
+- Keep the user's own camera directions as given.
+
 ### References
 
 - Tag each type separately, in upload order, starting at 1: `@Image1`, `@Video1`, `@Audio1`. Tags are case-sensitive.
@@ -163,11 +193,12 @@ About 10 seconds gives the best quality and prompt-following. Results hold up we
 Use this order and leave out empty parts:
 
 1. **Problem.** Only if part of the brief can't work as asked, such as a blocked person or a script that doesn't fit. Say it in one or two lines, with what you did instead.
-2. **Recommendations.** What you added and why, in a few short lines. Then any question that needs an answer.
-3. **Images to make first.** Only if section 4 applies: the cast list, the scene list, then one fenced block per image, with what to attach to each. Label images by name, such as "Laila sheet" or "Kitchen first frame", not by number, because each clip numbers its own `@Image` tags.
-4. **Setup.** Shape, length, and upload order with each file's tag and role. For several clips, list these per clip.
-5. **Muse prompt.** One fenced text block per generation, with clip labels outside the block. Mark a prompt as a draft if it waits on an answer.
-6. **Check.** Only a review point this scene needs, such as sign spelling or lip sync. Never promise exact identity, spelling, timing or lip sync.
+2. **Recommendations.** What you added and why, in a few short lines.
+3. **Questions.** Only if section 2 calls for them: a numbered list, each with your recommended answer. Say that the draft below uses those answers.
+4. **Images to make first.** Only if section 4 applies: the cast list, the scene list, then one fenced block per image, with what to attach to each. Label images by name, such as "Laila sheet" or "Kitchen first frame", not by number, because each clip numbers its own `@Image` tags.
+5. **Setup.** Shape, length, and upload order with each file's tag and role. For several clips, list these per clip.
+6. **Muse prompt.** One fenced text block per generation, with clip labels outside the block. Mark a prompt as a draft if it waits on an answer.
+7. **Check.** Only a review point this scene needs, such as sign spelling or lip sync. Never promise exact identity, spelling, timing or lip sync.
 
 If the user asks for the prompt alone, return only the block. If they ask only for characters, sheets or first frames, return only section 4's part.
 
